@@ -356,6 +356,12 @@ class CleanerApp(ctk.CTk):
             command=self._cancel_cleanup,
         )
         self.cancel_button.pack(pady=(10, 0))
+        ctk.CTkLabel(
+            self.content,
+            text="Shortcuts: Ctrl+P Preview  •  Esc Cancel/close preview",
+            font=ctk.CTkFont(size=10),
+            text_color=self.MUTED,
+        ).pack(pady=(0, 12))
 
     def _build_status(self) -> None:
         # These labels provide immediate feedback without opening a console.
