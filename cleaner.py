@@ -525,9 +525,9 @@ def clean_directory(
                     send2trash.send2trash(str(entry))
                 else:
                     entry.unlink()
+                    reclaimed_bytes += file_size
                 deleted.append(entry)
                 deleted_files += 1
-                reclaimed_bytes += file_size
             except OSError as error:
                 failed.append((entry, error))
 
