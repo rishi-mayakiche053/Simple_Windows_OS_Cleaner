@@ -503,10 +503,12 @@ def clean_directory(
                 if cancelled:
                     return
                 try:
-                    if to_recycle_bin:
-                        send2trash.send2trash(str(entry))
-                    else:
-                        entry.rmdir()
+if to_recycle_bin:
+    if any(entry.iterdir()):
+        continue
+    send2trash.send2trash(str(entry))
+else:
+    entry.rmdir()
                     deleted.append(entry)
                 except OSError as error:
                     failed.append((entry, error))
