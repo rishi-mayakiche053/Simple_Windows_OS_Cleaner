@@ -7,8 +7,8 @@ python -m pip install customtkinter
 python -m pip install send2trash
 ```
 
-`send2trash` isn't mandatory, but it is **recommended**.
-Without this library the program isn't capable of sending file to the recycle bin and will return an error or will ignore the button action.
+`send2trash` is required for **Move to Recycle Bin** mode; it is optional only if you choose **Delete permanently**.
+Without this library, Recycle Bin mode returns an error and does not remove items.
 
 Start the application:
 
