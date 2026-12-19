@@ -40,7 +40,7 @@ TARGET_DIRECTORIES = (
 CUSTOM_DIRECTORIES_FILE = Path(__file__).with_name("custom_directories.json")
 LOGS_FILE = Path(__file__).with_name("logs.json")
 APPLICATION_NAME = "ClearSpace"
-APPLICATION_VERSION = "0.3.0"
+APPLICATION_VERSION = "0.4.0"
 REPARSE_POINT_ATTRIBUTE = 0x0400
 _LOG_LOCK = threading.RLock()
 
