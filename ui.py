@@ -780,8 +780,13 @@ class CleanerApp(ctk.CTk):
                 else self.SUCCESS
             ),
         )
+        item_label = (
+            "item(s) deleted"
+            if not getattr(result, "to_recycle_bin", True)
+            else "item(s) processed"
+        )
         self.summary.configure(
-            text=f"{len(result.deleted)} item(s) deleted  •  "
+            text=f"{len(result.deleted)} {item_label}  •  "
             f"{len(result.failed)} item(s) skipped"
         )
         cleanup_details: dict[str, object] = {
@@ -860,9 +865,14 @@ class CleanerApp(ctk.CTk):
             font=ctk.CTkFont(size=26, weight="bold"),
             text_color=self.TEXT,
         ).pack(anchor="w", padx=28, pady=(24, 2))
+        item_label = (
+            "item(s) deleted"
+            if not getattr(self.last_result, "to_recycle_bin", True)
+            else "item(s) processed"
+        )
         ctk.CTkLabel(
             report,
-            text=f"{len(self.last_result.deleted)} item(s) deleted  •  "
+            text=f"{len(self.last_result.deleted)} {item_label}  •  "
             f"{len(self.last_result.failed)} skipped",
             font=ctk.CTkFont(size=13),
             text_color=self.MUTED,
